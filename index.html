@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shahrukh Khan Restaurant - Digital Recovery Audit</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --dark: #0a0a0a;
+            --gold: #c9a961;
+            --accent: #999;
+            --strong: #4ade80;
+            --dormant: #a855f7;
+            --weak: #ef4444;
+        }
+
+        body {
+            background: var(--dark);
+            color: white;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            padding: 20px 80px;
+            border-bottom: 1px solid rgba(201, 169, 97, 0.1);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+        }
+
+        header .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: -1px;
+        }
+
+        nav {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--gold);
+        }
+
+        .btn-contact {
+            background: var(--gold);
+            color: var(--dark);
+            border: none;
+            padding: 12px 28px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-contact:hover {
+            background: white;
+            transform: translateY(-2px);
+        }
+
+        .hero {
+            padding: 140px 80px 80px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1410 100%);
+            border-bottom: 1px solid rgba(201, 169, 97, 0.1);
+        }
+
+        .hero h1 {
+            font-size: 60px;
+            color: var(--gold);
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: -3px;
+            line-height: 1;
+            white-space: nowrap;
+        }
+
+        .hero h2 {
+            font-size: 28px;
+            color: var(--accent);
+            margin-bottom: 40px;
+            font-weight: 300;
+            white-space: nowrap;
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            color: var(--accent);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        section {
+            padding: 120px 80px;
+            border-bottom: 1px solid rgba(201, 169, 97, 0.05);
+            text-align: center;
+        }
+
+        .section-label {
+            font-size: 12px;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .section-title {
+            font-size: 40px;
+            color: var(--gold);
+            margin-bottom: 25px;
+            font-weight: 700;
+            letter-spacing: -2px;
+            line-height: 1.1;
+            white-space: nowrap;
+        }
+
+        .section-subtitle {
+            font-size: 18px;
+            color: var(--accent);
+            margin-bottom: 50px;
+        }
+
+        .metric-card {
+            background: rgba(201, 169, 97, 0.05);
+            border: 1px solid rgba(201, 169, 97, 0.1);
+            padding: 28px 20px;
+            border-radius: 8px;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .metric-card:hover {
+            background: rgba(201, 169, 97, 0.08);
+            border-color: rgba(201, 169, 97, 0.2);
+            transform: translateY(-4px);
+        }
+
+        .metric-icon {
+            display: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            height: 0 !important;
+            width: 0 !important;
+        }
+
+        .metric-value {
+            font-size: 36px;
+            color: var(--gold);
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -1px;
+        }
+
+        .metric-label {
+            font-size: 13px;
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 60px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .story-box {
+            background: rgba(201, 169, 97, 0.05);
+            border-left: 4px solid var(--gold);
+            padding: 35px 45px;
+            margin: 50px auto;
+            border-radius: 4px;
+            max-width: 900px;
+            text-align: left;
+        }
+
+        .story-title {
+            font-size: 18px;
+            color: var(--gold);
+            margin-bottom: 18px;
+            font-weight: 700;
+        }
+
+        .story-text {
+            font-size: 16px;
+            color: white;
+            line-height: 1.8;
+        }
+
+        svg {
+            filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
+        }
+
+        .chart-container {
+            margin: 80px 0;
+        }
+
+        @media (max-width: 1024px) {
+            .grid-4 { grid-template-columns: repeat(2, 1fr); }
+            .grid-3 { grid-template-columns: repeat(2, 1fr); }
+            section { padding: 100px 50px; }
+            header { padding: 20px 50px; }
+            .hero { padding: 60px 50px; }
+            .hero h1 { font-size: 48px; }
+            .section-title { font-size: 32px; }
+        }
+
+        @media (max-width: 768px) {
+            .grid-4, .grid-3 { grid-template-columns: 1fr; }
+            section { padding: 80px 30px; }
+            header { padding: 15px 30px; }
+            .hero { padding: 40px 30px; }
+            .hero h1 { font-size: 36px; }
+            nav { gap: 20px; flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <header>
+        <div class="logo">Elite Consultant</div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#overview">Overview</a>
+            <a href="#platforms">Platforms</a>
+            <a href="#recommendation">Recommendation</a>
+            <a href="#roadmap">Roadmap</a>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section id="home" class="hero">
+        <h1>Shahrukh Khan</h1>
+        <h2>Your Business Recovery Plan</h2>
+        <p class="hero-subtitle">You have excellent Google reviews and many followers. But nobody is posting. This plan gets you back online and winning customers.</p>
+    </section>
+
+    <!-- Overview -->
+    <section id="overview">
+        <div class="section-label">What's Happening</div>
+        <div class="section-title">You're Being Quiet. It's Costing You.</div>
+        <div class="section-subtitle">Your restaurant is great. Your silence is the problem.</div>
+
+        <div class="grid-4">
+            <div class="metric-card">
+                <div class="metric-value">4.6★</div>
+                <div class="metric-label">Google Rating</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">24.2K</div>
+                <div class="metric-label">Customer Reviews</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">15.5K</div>
+                <div class="metric-label">Instagram Followers</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">8.7K</div>
+                <div class="metric-label">TikTok Followers</div>
+            </div>
+        </div>
+
+        <!-- Chart -->
+        <div class="chart-container">
+            <svg viewBox="0 0 1200 480" style="width: 100%; max-width: 1200px; margin: 0 auto; display: block;" xmlns="http://www.w3.org/2000/svg">
+                <rect x="50" y="40" width="1100" height="380" fill="rgba(201,169,97,0.04)" stroke="rgba(201,169,97,0.18)" stroke-width="2" rx="10"/>
+                
+                <text x="600" y="75" font-size="24" font-weight="700" fill="var(--gold)" text-anchor="middle">How Silence Hurts You: Week by Week</text>
+                
+                <line x1="120" y1="120" x2="120" y2="360" stroke="rgba(201,169,97,0.15)" stroke-width="2"/>
+                <line x1="120" y1="360" x2="1100" y2="360" stroke="rgba(201,169,97,0.15)" stroke-width="2"/>
+                
+                <line x1="120" y1="240" x2="1100" y2="240" stroke="rgba(201,169,97,0.1)" stroke-width="1" stroke-dasharray="6,4"/>
+                <line x1="120" y1="180" x2="1100" y2="180" stroke="rgba(201,169,97,0.1)" stroke-width="1" stroke-dasharray="6,4"/>
+                <line x1="120" y1="120" x2="1100" y2="120" stroke="rgba(201,169,97,0.1)" stroke-width="1" stroke-dasharray="6,4"/>
+                
+                <text x="105" y="373" font-size="15" fill="var(--accent)" text-anchor="end" font-weight="600">0%</text>
+                <text x="105" y="248" font-size="15" fill="var(--accent)" text-anchor="end" font-weight="600">50%</text>
+                <text x="105" y="128" font-size="15" fill="var(--accent)" text-anchor="end" font-weight="600">100%</text>
+                
+                <line x1="120" y1="135" x2="320" y2="125" stroke="var(--gold)" stroke-width="5" opacity="0.7" stroke-linecap="round"/>
+                <circle cx="120" cy="135" r="6" fill="var(--gold)" opacity="0.9"/>
+                <circle cx="320" cy="125" r="6" fill="var(--gold)" opacity="0.9"/>
+                
+                <path d="M 320 125 Q 450 190 580 250 T 950 340 L 1100 360" fill="none" stroke="var(--weak)" stroke-width="6" stroke-linecap="round"/>
+                <circle cx="950" cy="340" r="7" fill="var(--weak)" opacity="0.95"/>
+                <circle cx="1100" cy="360" r="7" fill="var(--weak)" opacity="0.95"/>
+                
+                <text x="120" y="410" font-size="14" fill="var(--gold)" text-anchor="middle" font-weight="700">Week 0</text>
+                <text x="280" y="410" font-size="14" fill="var(--accent)" text-anchor="middle" font-weight="600">Week 1</text>
+                <text x="440" y="410" font-size="14" fill="var(--accent)" text-anchor="middle" font-weight="600">Week 2</text>
+                <text x="600" y="410" font-size="14" fill="var(--accent)" text-anchor="middle" font-weight="600">Week 4</text>
+                <text x="760" y="410" font-size="14" fill="var(--accent)" text-anchor="middle" font-weight="600">Week 6</text>
+                <text x="920" y="410" font-size="14" fill="var(--accent)" text-anchor="middle" font-weight="600">Week 8</text>
+                <text x="1100" y="410" font-size="14" fill="var(--weak)" text-anchor="middle" font-weight="700">Week 9</text>
+                
+                <text x="190" y="105" font-size="14" fill="var(--gold)" font-weight="700">You're Posting</text>
+                <text x="800" y="315" font-size="14" fill="var(--weak)" font-weight="700">You're Quiet</text>
+                
+                <rect x="120" y="435" width="960" height="36" fill="rgba(239,68,68,0.15)" stroke="rgba(239,68,68,0.35)" stroke-width="1.5" rx="5"/>
+                <text x="600" y="460" font-size="14" fill="#ef4444" text-anchor="middle" font-weight="700">Each week quiet = 10-15% fewer people see you. This gets worse each week.</text>
+            </svg>
+        </div>
+
+        <div class="story-box">
+            <div class="story-title">The Problem</div>
+            <div class="story-text">
+                For 7-9 weeks, nobody posted on Instagram, TikTok, or Snapchat. Nobody answered customer reviews on Google. What happened: Instagram and TikTok stopped showing your posts to people. Snapchat followers moved to restaurants that post every day. You have 24,000 Google reviews but nobody is thanking customers or answering their questions. Your competitors are posting daily and winning your customers. You need to start now.
+            </div>
+        </div>
+    </section>
+
+    <!-- Platforms -->
+    <section id="platforms">
+        <div class="section-label">Your Platforms</div>
+        <div class="section-title">The Status Right Now</div>
+        <div class="section-subtitle">You have followers. They're waiting for you to post.</div>
+
+        <div class="chart-container">
+            <svg viewBox="0 0 1200 550" style="width: 100%; max-width: 1200px; margin: 0 auto; display: block;" xmlns="http://www.w3.org/2000/svg">
+                <text x="600" y="35" font-size="24" font-weight="700" fill="var(--gold)" text-anchor="middle">Your Followers by Platform</text>
+                
+                <g>
+                    <circle cx="100" cy="140" r="70" fill="rgba(74,222,128,0.12)" stroke="rgba(74,222,128,0.45)" stroke-width="2.5"/>
+                    <text x="100" y="130" font-size="32" fill="#4ade80" text-anchor="middle" font-weight="700">4.6★</text>
+                    <text x="100" y="155" font-size="14" fill="var(--gold)" text-anchor="middle">24.2K Reviews</text>
+                    <text x="100" y="235" font-size="15" fill="white" text-anchor="middle" font-weight="700">Google</text>
+                    <text x="100" y="258" font-size="12" fill="#4ade80" text-anchor="middle" font-weight="700">GOOD</text>
+                    <text x="100" y="280" font-size="12" fill="var(--accent)" text-anchor="middle">Not answering reviews</text>
+                    <text x="100" y="298" font-size="12" fill="#ef4444" text-anchor="middle">Losing trust</text>
+                </g>
+                
+                <g>
+                    <circle cx="300" cy="140" r="70" fill="rgba(168,85,247,0.12)" stroke="rgba(168,85,247,0.45)" stroke-width="2.5"/>
+                    <text x="300" y="135" font-size="28" fill="#a855f7" text-anchor="middle" font-weight="700">15.5K</text>
+                    <text x="300" y="160" font-size="13" fill="var(--accent)" text-anchor="middle">Followers</text>
+                    <text x="300" y="235" font-size="15" fill="white" text-anchor="middle" font-weight="700">Instagram</text>
+                    <text x="300" y="258" font-size="12" fill="#a855f7" text-anchor="middle" font-weight="700">NOT POSTING</text>
+                    <text x="300" y="280" font-size="12" fill="var(--accent)" text-anchor="middle">9 weeks quiet</text>
+                    <text x="300" y="298" font-size="12" fill="#ef4444" text-anchor="middle">Fewer people see you</text>
+                </g>
+                
+                <g>
+                    <circle cx="500" cy="140" r="70" fill="rgba(168,85,247,0.12)" stroke="rgba(168,85,247,0.45)" stroke-width="2.5"/>
+                    <text x="500" y="135" font-size="28" fill="#a855f7" text-anchor="middle" font-weight="700">8.7K</text>
+                    <text x="500" y="160" font-size="13" fill="var(--accent)" text-anchor="middle">Followers</text>
+                    <text x="500" y="235" font-size="15" fill="white" text-anchor="middle" font-weight="700">TikTok</text>
+                    <text x="500" y="258" font-size="12" fill="#a855f7" text-anchor="middle" font-weight="700">NOT POSTING</text>
+                    <text x="500" y="280" font-size="12" fill="var(--accent)" text-anchor="middle">App hurt your reach</text>
+                    <text x="500" y="298" font-size="12" fill="#ef4444" text-anchor="middle">Losing momentum</text>
+                </g>
+                
+                <g>
+                    <circle cx="700" cy="140" r="70" fill="rgba(168,85,247,0.12)" stroke="rgba(168,85,247,0.45)" stroke-width="2.5"/>
+                    <text x="700" y="135" font-size="28" fill="#a855f7" text-anchor="middle" font-weight="700">14K</text>
+                    <text x="700" y="160" font-size="13" fill="var(--accent)" text-anchor="middle">Followers</text>
+                    <text x="700" y="235" font-size="15" fill="white" text-anchor="middle" font-weight="700">Snapchat</text>
+                    <text x="700" y="258" font-size="12" fill="#a855f7" text-anchor="middle" font-weight="700">NOT POSTING</text>
+                    <text x="700" y="280" font-size="12" fill="var(--accent)" text-anchor="middle">No daily stories</text>
+                    <text x="700" y="298" font-size="12" fill="#ef4444" text-anchor="middle">Followers left</text>
+                </g>
+                
+                <g>
+                    <circle cx="900" cy="140" r="70" fill="rgba(239,68,68,0.12)" stroke="rgba(239,68,68,0.45)" stroke-width="2.5"/>
+                    <text x="900" y="135" font-size="28" fill="#ef4444" text-anchor="middle" font-weight="700">471</text>
+                    <text x="900" y="160" font-size="13" fill="var(--accent)" text-anchor="middle">Followers</text>
+                    <text x="900" y="235" font-size="15" fill="white" text-anchor="middle" font-weight="700">Facebook</text>
+                    <text x="900" y="258" font-size="12" fill="#ef4444" text-anchor="middle" font-weight="700">LOW</text>
+                    <text x="900" y="280" font-size="12" fill="var(--accent)" text-anchor="middle">Not important now</text>
+                    <text x="900" y="298" font-size="12" fill="#ef4444" text-anchor="middle">Needs help</text>
+                </g>
+                
+                <g>
+                    <circle cx="1100" cy="140" r="70" fill="rgba(239,68,68,0.12)" stroke="rgba(239,68,68,0.45)" stroke-width="2.5"/>
+                    <text x="1100" y="135" font-size="28" fill="#ef4444" text-anchor="middle" font-weight="700">1.7K</text>
+                    <text x="1100" y="160" font-size="13" fill="var(--accent)" text-anchor="middle">Followers</text>
+                    <text x="1100" y="235" font-size="15" fill="white" text-anchor="middle" font-weight="700">X / Twitter</text>
+                    <text x="1100" y="258" font-size="12" fill="#ef4444" text-anchor="middle" font-weight="700">LOW</text>
+                    <text x="1100" y="280" font-size="12" fill="var(--accent)" text-anchor="middle">Not using it</text>
+                    <text x="1100" y="298" font-size="12" fill="#ef4444" text-anchor="middle">Opportunity</text>
+                </g>
+                
+                <line x1="80" y1="340" x2="1120" y2="340" stroke="rgba(201,169,97,0.1)" stroke-width="1.5"/>
+                
+                <circle cx="100" cy="385" r="9" fill="rgba(74,222,128,0.3)" stroke="rgba(74,222,128,0.6)" stroke-width="1.5"/>
+                <text x="125" y="391" font-size="13" fill="var(--accent)" font-weight="600">Good = No problems, keep it up</text>
+                
+                <circle cx="600" cy="385" r="9" fill="rgba(168,85,247,0.3)" stroke="rgba(168,85,247,0.6)" stroke-width="1.5"/>
+                <text x="625" y="391" font-size="13" fill="var(--accent)" font-weight="600">Not Posting = You need to start now</text>
+                
+                <circle cx="1000" cy="385" r="9" fill="rgba(239,68,68,0.3)" stroke="rgba(239,68,68,0.6)" stroke-width="1.5"/>
+                <text x="1025" y="391" font-size="13" fill="var(--accent)" font-weight="600">Low = Not needed right now</text>
+                
+                <rect x="80" y="430" width="1040" height="80" fill="rgba(201,169,97,0.05)" stroke="rgba(201,169,97,0.22)" stroke-width="2" rx="6"/>
+                <text x="600" y="460" font-size="16" fill="var(--gold)" text-anchor="middle" font-weight="700">You Have 38,000 Followers Waiting</text>
+                <text x="600" y="488" font-size="14" fill="white" text-anchor="middle">They want to see you post. Start now before they leave.</text>
+            </svg>
+        </div>
+
+        <div class="story-box">
+            <div class="story-title">What This Means</div>
+            <div class="story-text">
+                You have thousands of followers. But they're not seeing anything from you. Instagram and TikTok have stopped showing your posts to people because you're not posting. Snapchat followers moved to active restaurants. You need to start posting again immediately. The longer you wait, the harder it gets.
+            </div>
+        </div>
+    </section>
+
+    <!-- Recommendation -->
+    <section id="recommendation">
+        <div class="section-label">Our Recommendation</div>
+        <div class="section-title">What You Need to Post</div>
+        <div class="section-subtitle">This is exactly what gets results.</div>
+
+        <div class="story-box">
+            <div class="story-title">Phase 1: First Month (Get Back Online)</div>
+            <div class="story-text">
+                <strong style="color: var(--gold); font-size: 16px;">Reels</strong><br>
+                • 3 reels per week (short videos, 15-60 seconds)<br>
+                • Post on: Instagram, TikTok, Facebook, Snapchat<br><br>
+                
+                <strong style="color: var(--gold); font-size: 16px;">Static Posts (Photos with Captions)</strong><br>
+                • 3 posts per week<br>
+                • Post on: Instagram, Facebook, Snapchat<br><br>
+                
+                <strong style="color: var(--gold); font-size: 16px;">Stories</strong><br>
+                • 5 daily stories on Instagram<br>
+                • 5 daily stories on Snapchat<br><br>
+                
+                <strong style="color: var(--gold); font-size: 16px;">Long Video</strong><br>
+                • 1 long video every 2 weeks (90 seconds+)<br>
+                • Post on: TikTok, Instagram, Facebook<br><br>
+                
+                <strong style="color: var(--gold); font-size: 16px;">Google Reviews</strong><br>
+                • Answer customer reviews every single day (10+ per day)<br>
+                • Thank them for good reviews<br>
+                • Solve problems for bad reviews<br><br>
+                
+                <strong style="color: var(--gold); font-size: 16px;">Goal:</strong> Get back online. Show everywhere you're active. Tell Instagram and TikTok you're posting again.
+            </div>
+        </div>
+
+        <div class="story-box">
+            <div class="story-title">Phase 2: Next 2 Months (Build Business)</div>
+            <div class="story-text">
+                <strong style="color: var(--gold); font-size: 16px;">Reels</strong><br>
+                • 4 reels per week (increase from 3)<br>
+                • Post on: Instagram, TikTok, Facebook, Snapchat<br><br>
+                
+                <strong style="color: var(--gold); font-size: 16px;">Static Posts (Photos with Captions)</strong><br>
+                • 5 posts per week (increase from 3)<br>
+                • Post on: Instagram, Facebook, Snapchat<br><br>
+                
+                <strong style="color: var(--gold); font-size: 16px;">Stories</strong><br>
+                • 5-10 daily stories on Instagram<br>
+                • 5-10 daily stories on Snapchat<br><br>
+                
+                <strong style="color: var(--gold); font-size: 16px;">Paid Ads</strong><br>
+                • Boost your best performing videos<br>
+                • Instagram and TikTok will show them to more people<br><br>
+                
+                <strong style="color: var(--gold); font-size: 16px;">Google Reviews</strong><br>
+                • Continue answering every review (10+ per day)<br>
+                • This stays the same forever<br><br>
+                
+                <strong style="color: var(--gold); font-size: 16px;">Goal:</strong> Reach more people. Grow your presence. Show the world you're active.
+            </div>
+        </div>
+
+        <div class="story-box">
+            <div class="story-title">Phase 3: Next 3 Months (Scale & Lead)</div>
+            <div class="story-text">
+                <strong style="color: var(--gold); font-size: 16px;">Everything from Phase 2, PLUS:</strong><br><br>
+                
+                <strong style="color: var(--gold); font-size: 16px;">Work With Popular People</strong><br>
+                • Find popular food bloggers and influencers in Riyadh (if available)<br>
+                • Have them visit and post about you<br>
+                • Expand your reach through trusted voices<br><br>
+                
+                <strong style="color: var(--gold); font-size: 16px;">Continue:</strong><br>
+                • 4 reels per week<br>
+                • 5 static posts per week<br>
+                • 5-10 daily stories<br>
+                • Paid ads on best performing videos<br>
+                • Answer Google reviews (10+ per day)<br><br>
+                
+                <strong style="color: var(--gold); font-size: 16px;">Goal:</strong> Strengthen your position. Own your market. Lead the conversation.
+            </div>
+        </div>
+    </section>
+
+    <!-- Roadmap -->
+    <section id="roadmap">
+        <div class="section-label">Your Plan</div>
+        <div class="section-title">6-Month Strategy</div>
+
+        <div class="story-box">
+            <div class="story-title">Phase 1: First Month (Get Back Online)</div>
+            <div class="story-text">
+                3 reels per week everywhere. 3 posts per week. 5 stories daily on Instagram and Snapchat. 1 long video every 2 weeks. Answer 10+ Google reviews daily. Goal: Tell the world you're back. Get followers excited again.
+            </div>
+        </div>
+
+        <div class="story-box">
+            <div class="story-title">Phase 2: Next 2 Months (Build Business)</div>
+            <div class="story-text">
+                Increase to 4 reels per week. Increase to 5 posts per week. 5-10 stories daily on Instagram and Snapchat. Start paid ads on your best videos. Answer 10+ Google reviews daily. Reach more people. Show you're active.
+            </div>
+        </div>
+
+        <div class="story-box">
+            <div class="story-title">Phase 3: Next 3 Months (Scale & Lead)</div>
+            <div class="story-text">
+                Keep everything from Phase 2: 4 reels per week, 5 posts per week, 5-10 daily stories, paid ads on best videos, answer Google reviews. Now add: Work with food bloggers and influencers in Riyadh (if available). They post about you, expand your reach. Lead your market.
+            </div>
+        </div>
+
+        <div class="story-box">
+            <div class="story-title">The Truth</div>
+            <div class="story-text">
+                <strong style="color: var(--gold); font-size: 18px;">You have 24,000 Google reviews at 4.6 stars. That is excellent.</strong><br><br>
+                <strong style="color: var(--gold); font-size: 18px;">But 9 weeks of silence is destroying it.</strong><br><br>
+                Every day you don't post is a day competitors win your customers. Every week you don't answer reviews, customers trust you less. Every month you stay quiet, the apps hurt you more. You have to start this week. Not tomorrow. Not next month. This week.<br><br>
+                We will post for you 3 reels per week. We will post 3 times per week. We will answer every customer. We will bring bloggers and influencers. This is the path to winning your market. Let's start.
+            </div>
+        </div>
+    </section>
+</body>
+</html>
